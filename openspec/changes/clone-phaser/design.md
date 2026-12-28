@@ -594,6 +594,21 @@ export function solveStairs(board); // -> [{piece,r,x,y}] que completa o tabulei
 - Conferir memória: voltar ao mapa 10 vezes não acumula ouvintes nem objetos.
 - Sem erro com `?canvas=1` (o `main.js` aceita esse parâmetro para forçar `Phaser.CANVAS`).
 
+### §19. Notas da fundação (G1 concluído)
+
+- `text()`, `panel()` e `burst()` ficam fixos na tela. Em objeto do mundo, use `.setScrollFactor(1)` e ajuste `depth`. Em Container, use `setScrollFactor(1, 1, true)`.
+- Jogador no chão: `player.y = topo do chão + 2` (corpo 28x66, offset 18,12).
+- `createPlayer` liga `collideWorldBounds`. No abismo, use limites mais altos que `deathY` ou desligue o limite de baixo.
+- Guarde o jogador em `this.player`. O gancho, `complete()` e o smoke usam esse campo. O smoke usa `view.player` da Praia e anda a partir de x=290.
+- Um `keydown` próprio ignora o evento se `this.dialogOpen` ou `event === this.uiEvent`.
+- O evento RESUME entrega `(sys, data)`: teste `data?.woodcutters` no segundo argumento.
+- `complete()` grava, mostra estrelas e vai para `Story` após `dur(2600)`. `initLevel` já toca `playMusic(levelId)` e define `this.skipIntro`.
+- `closeOverlay` só retoma `from` se a cena estiver pausada. Overlay não faz fadeIn.
+- `helpers.js` exporta também `goto`, `frames` e `targetPoint`. `hold` mede tempo de jogo.
+- `bake.js` exporta `applyFrames`; `art/index.js` exporta `bakeSteps`. Os ícones são placeholders em `art/index.js` até G3.
+- `audio.js` tem import estático: um erro de sintaxe nele derruba o jogo inteiro.
+- Na onda paralela, o smoke exige `loadFailures` vazio: arquivo quebrado de outro grupo faz esse teste falhar.
+
 ## Risks / Trade-offs
 
 - [Ajuste interno de `Frame` em `bakeSheet` usa campos não documentados] → versão do Phaser fixada em arquivo; teste e2e confere que `cirilo` mede 64x80 na tela.

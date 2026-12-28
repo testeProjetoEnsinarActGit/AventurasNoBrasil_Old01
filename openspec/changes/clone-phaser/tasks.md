@@ -27,7 +27,7 @@
 
 ## 0. Branch
 
-- [ ] 0.1 **Confirmar worktree `feature/clone-phaser` sincronizado com `origin/master`** (orquestrador)
+- [x] 0.1 **Confirmar worktree `feature/clone-phaser` sincronizado com `origin/master`** (orquestrador)
   - **Comando:** `git fetch origin && git status -sb && git merge-base --is-ancestor origin/master HEAD`
   - **Done:** a branch é `feature/clone-phaser`, o último comando retorna 0 e o worktree contém `openspec/changes/clone-phaser/`.
 
@@ -39,87 +39,87 @@
 - **Arquivos permitidos (em `phaser/`):** todos os marcados `G1` em design.md §3, inclusive os stubs `G1→Gn`.
 - **Validar sozinho (em `phaser/`):** `npm test && PORT=4101 npx playwright test tests/e2e/smoke.spec.js`
 
-- [ ] 1.1 **Criar projeto e ignores em `phaser/package.json`**
+- [x] 1.1 **Criar projeto e ignores em `phaser/package.json`**
   - **Responsabilidade:** `package.json`, `.gitignore` (`node_modules/`, `test-results/`, `playwright-report/`) e `package-lock.json`. Rodar `npm install` sem baixar navegador.
   - **Contrato:** design.md §11
   - **Done:** `npx playwright --version` mostra 1.66.1 e `dependencies` não existe.
 
-- [ ] 1.2 **Baixar Phaser em `phaser/vendor/phaser.min.js`**
+- [x] 1.2 **Baixar Phaser em `phaser/vendor/phaser.min.js`**
   - **Responsabilidade:** baixar o tgz em pasta temporária, conferir o sha512 `3/VFxWdV8JAS2CFrvYkvnzVb893g4fKEhFaSpcYCJZ58vxDFYrdVi8/q8dVrI0+bvYON4emLxDf2s0uirufBgQ==`, copiar `package/dist/phaser.min.js` e `package/LICENSE.md` (como `LICENSE-phaser.md`).
   - **Contrato:** design.md §1 e §2
   - **Done:** o hash confere e a licença MIT está na pasta.
 
-- [ ] 1.3 **Criar servidor estático em `phaser/scripts/serve.mjs`**
+- [x] 1.3 **Criar servidor estático em `phaser/scripts/serve.mjs`**
   - **Responsabilidade:** servir `phaser/` com MIME correto, porta por `PORT` e bloqueio de caminho externo.
   - **Contrato:** design.md §11
   - **Done:** `/src/main.js` responde `text/javascript`; `/../README.md` não responde 200.
 
-- [ ] 1.4 **Criar página em `phaser/index.html`**
+- [x] 1.4 **Criar página em `phaser/index.html`**
   - **Responsabilidade:** carregar o vendor e `src/main.js`; `#game` em tela cheia; favicon em data URI; aviso "Gire o aparelho" por CSS em retrato com `pointer: coarse`; `touch-action: none`; `lang="pt-BR"`.
   - **Contrato:** design.md §2 e §6
   - **Done:** a página abre sem 404 no console.
 
-- [ ] 1.5 **Criar constantes em `phaser/src/constants.js`**
+- [x] 1.5 **Criar constantes em `phaser/src/constants.js`**
   - **Responsabilidade:** constantes, paleta e física. Criar também `src/phaser.js` (§5).
   - **Contrato:** design.md §4
   - **Done:** valores iguais aos do contrato.
 
-- [ ] 1.6 **Criar RNG e movimento em `phaser/src/logic/motion.js`**
+- [x] 1.6 **Criar RNG e movimento em `phaser/src/logic/motion.js`**
   - **Responsabilidade:** `rng.js` e `motion.js`, com o porte de `cenario.cs` e `ondas.cs` sem deriva.
   - **Contrato:** design.md §5
   - **Done:** testes: mesma semente dá a mesma sequência; `waveOffset` volta a 0 após 1000 períodos; `smoothDamp` não ultrapassa o alvo; resultado igual a 30 e 120 fps com tolerância de 2%.
 
-- [ ] 1.7 **Criar equações em `phaser/src/logic/equations.js`**
+- [x] 1.7 **Criar equações em `phaser/src/logic/equations.js`**
   - **Responsabilidade:** gerar e avaliar contas, sem `eval`.
   - **Contrato:** design.md §5
   - **Done:** testes com 1000 sementes por dificuldade: `evaluate(text) === result`, sem negativo, `distractor` diferente do resultado.
 
-- [ ] 1.8 **Criar save em `phaser/src/logic/save.js`**
+- [x] 1.8 **Criar save em `phaser/src/logic/save.js`**
   - **Responsabilidade:** regras de progresso puras.
   - **Contrato:** design.md §5
   - **Done:** testes cobrem JSON inválido, campo com tipo errado, melhor resultado e desbloqueio.
 
-- [ ] 1.9 **Criar núcleo de serviços em `phaser/src/core/store.js`**
+- [x] 1.9 **Criar núcleo de serviços em `phaser/src/core/store.js`**
   - **Responsabilidade:** `flags.js`, `store.js` e `test-hook.js`.
   - **Contrato:** design.md §5 e §10
   - **Done:** com `localStorage` que lança erro, o jogo abre e `store.update` funciona em memória.
 
-- [ ] 1.10 **Criar cenas base em `phaser/src/core/level-scene.js`**
+- [x] 1.10 **Criar cenas base em `phaser/src/core/level-scene.js`**
   - **Responsabilidade:** `base-scene.js`, `level-scene.js` e `input.js`.
   - **Contrato:** design.md §6
   - **Done:** nenhum uso de `setBounds` ou `startFollow` da câmera; pulo entra por evento e não por `JustDown`.
 
-- [ ] 1.11 **Criar kit de UI em `phaser/src/ui/widgets.js`**
+- [x] 1.11 **Criar kit de UI em `phaser/src/ui/widgets.js`**
   - **Responsabilidade:** `widgets.js`, `hud.js`, `dialog.js`, `touch.js` e `focus.js`, com acabamento final: sombra, realce, resposta ao toque.
   - **Contrato:** design.md §8
   - **Done:** botão reage a mouse, toque e teclado; dois toques simultâneos funcionam.
 
-- [ ] 1.12 **Criar jogador em `phaser/src/entities/player.js`**
+- [x] 1.12 **Criar jogador em `phaser/src/entities/player.js`**
   - **Responsabilidade:** movimento, pulo com coyote e buffer, animações, poeira e fala.
   - **Contrato:** design.md §6
   - **Done:** no smoke, andar por 1 s desloca entre 180 e 230 px e o pulo com a tecla segurada por 450 ms sobe entre 100 e 118 px.
 
-- [ ] 1.13 **Criar base da arte em `phaser/src/art/bake.js`**
+- [x] 1.13 **Criar base da arte em `phaser/src/art/bake.js`**
   - **Responsabilidade:** `bake.js` com o código do contrato, `manifest.js` com TODAS as chaves e `index.js` com placeholders. Stubs de `characters.js`, `creatures.js`, `scenery.js`, `props.js` e `icons.js` exportam a função `bake…` vazia.
   - **Contrato:** design.md §7
   - **Done:** toda chave de §7 existe no jogo com o tamanho do contrato, mesmo sem arte.
 
-- [ ] 1.14 **Criar stub de áudio em `phaser/src/audio/audio.js`**
+- [x] 1.14 **Criar stub de áudio em `phaser/src/audio/audio.js`**
   - **Responsabilidade:** API completa que guarda estado sem tocar som.
   - **Contrato:** design.md §9
   - **Done:** todos os métodos podem ser chamados antes de `unlock`.
 
-- [ ] 1.15 **Criar inicialização e stubs de cena em `phaser/src/main.js`**
+- [x] 1.15 **Criar inicialização e stubs de cena em `phaser/src/main.js`**
   - **Responsabilidade:** `main.js` (com `?canvas=1` e carga tolerante de §6), `scenes/boot.js` com barra de progresso e um stub por cena. Stub de fase: `LevelScene` com chão, jogador ou painel vazio e botão `stub.done` que chama `complete()`. `data/slides.js` com um slide de exemplo por `id`.
   - **Contrato:** design.md §3, §6 e §12
   - **Done:** todas as 13 cenas abrem por `goto` sem erro; um erro de sintaxe proposital em um stub aparece em `loadFailures` e o jogo abre.
 
-- [ ] 1.16 **Criar testes da fundação em `phaser/tests/unit/foundation.test.js`**
+- [x] 1.16 **Criar testes da fundação em `phaser/tests/unit/foundation.test.js`**
   - **Responsabilidade:** `foundation.test.js`; `integration/modules.test.js` (imports relativos existem, `src/logic` não importa Phaser nem DOM, nenhuma mídia em `phaser/` fora de `node_modules`); `playwright.config.js`; `e2e/helpers.js`; `e2e/smoke.spec.js` (boot, todas as cenas, WebGL e `?canvas=1`, pausa e retomada, jogador). O smoke roda também depois da troca dos stubs: não use `stub.done` nem a geometria do stub, abra fases com `{skipIntro:true}` e meça só deslocamentos.
   - **Contrato:** design.md §3, §10 e §11
   - **Done:** `npm test` e o smoke passam.
 
-- [ ] 1.17 **Commit + push do grupo 1** (orquestrador)
+- [x] 1.17 **Commit + push do grupo 1** (orquestrador)
   - **Comando:** `git add phaser && git commit -m "feat(phaser): fundação do clone em Phaser 4" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 
