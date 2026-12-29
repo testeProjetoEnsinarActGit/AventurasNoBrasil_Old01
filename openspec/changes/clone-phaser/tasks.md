@@ -190,52 +190,52 @@
 - **Arquivos permitidos (em `phaser/`):** `src/data/slides.js`, `src/scenes/{menu,story,world-map,settings,help,pause,victory}.js`, `tests/e2e/shell.spec.js`
 - **Validar sozinho (em `phaser/`):** `PORT=4104 npx playwright test tests/e2e/shell.spec.js`
 
-- [ ] 4.1 **Escrever roteiro em `phaser/src/data/slides.js`**
+- [x] 4.1 **Escrever roteiro em `phaser/src/data/slides.js`**
   - **Responsabilidade:** textos em PT-BR e composição dos slides.
   - **Contrato:** design.md §12
   - **Done:** os 5 `id` existem com o número de slides da tabela e textos de até 160 caracteres.
 
-- [ ] 4.2 **Criar menu em `phaser/src/scenes/menu.js`**
+- [x] 4.2 **Criar menu em `phaser/src/scenes/menu.js`**
   - **Responsabilidade:** menu animado com foco por teclado.
   - **Contrato:** design.md §12
   - **Done:** "CONTINUAR" aparece quando existe progresso.
 
-- [ ] 4.3 **Criar história em `phaser/src/scenes/story.js`**
+- [x] 4.3 **Criar história em `phaser/src/scenes/story.js`**
   - **Responsabilidade:** slides com zoom ou pan, avançar e pular.
   - **Contrato:** design.md §6 e §12
   - **Done:** nenhuma borda do fundo aparece durante o movimento.
 
-- [ ] 4.4 **Criar mapa em `phaser/src/scenes/world-map.js`**
+- [x] 4.4 **Criar mapa em `phaser/src/scenes/world-map.js`**
   - **Responsabilidade:** nós, trilha pontilhada, Cirilo andando, estrelas e cadeado.
   - **Contrato:** design.md §6 e §12
   - **Done:** fase bloqueada não abre e mostra aviso.
 
-- [ ] 4.5 **Criar configurações em `phaser/src/scenes/settings.js`**
+- [x] 4.5 **Criar configurações em `phaser/src/scenes/settings.js`**
   - **Responsabilidade:** música, sons e apagar com confirmação.
   - **Contrato:** design.md §9 e §12
   - **Done:** o valor permanece após recarregar.
 
-- [ ] 4.6 **Criar ajuda em `phaser/src/scenes/help.js`**
+- [x] 4.6 **Criar ajuda em `phaser/src/scenes/help.js`**
   - **Responsabilidade:** controles e ideias do jogo com ícones.
   - **Contrato:** design.md §12
   - **Done:** cabe em uma tela sem rolagem.
 
-- [ ] 4.7 **Criar pausa em `phaser/src/scenes/pause.js`**
+- [x] 4.7 **Criar pausa em `phaser/src/scenes/pause.js`**
   - **Responsabilidade:** continuar, recomeçar, configurações e mapa; funciona também sobre `Woodcutters`.
   - **Contrato:** design.md §6 e §12
   - **Done:** recomeçar a partir de `Woodcutters` reinicia a Praia.
 
-- [ ] 4.8 **Criar vitória em `phaser/src/scenes/victory.js`**
+- [x] 4.8 **Criar vitória em `phaser/src/scenes/victory.js`**
   - **Responsabilidade:** festa final com total de estrelas.
   - **Contrato:** design.md §12
   - **Done:** mostra o total do save.
 
-- [ ] 4.9 **Criar e2e da casca em `phaser/tests/e2e/shell.spec.js`**
+- [x] 4.9 **Criar e2e da casca em `phaser/tests/e2e/shell.spec.js`**
   - **Responsabilidade:** cenários de UC-01 e UC-02 e a vitória.
   - **Contrato:** design.md §10
   - **Done:** o arquivo passa duas vezes seguidas.
 
-- [ ] 4.10 **Commit + push do grupo 4** (orquestrador)
+- [x] 4.10 **Commit + push do grupo 4** (orquestrador)
   - **Comando:** `git add phaser/src/data/slides.js phaser/src/scenes/menu.js phaser/src/scenes/story.js phaser/src/scenes/world-map.js phaser/src/scenes/settings.js phaser/src/scenes/help.js phaser/src/scenes/pause.js phaser/src/scenes/victory.js phaser/tests/e2e/shell.spec.js && git commit -m "feat(phaser): menu, história, mapa e telas de apoio" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 
