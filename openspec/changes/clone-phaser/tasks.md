@@ -284,27 +284,27 @@
 - **Arquivos permitidos (em `phaser/`):** `src/logic/abyss.js`, `src/scenes/abyss.js`, `tests/unit/abyss.test.js`, `tests/e2e/abyss.spec.js`
 - **Validar sozinho (em `phaser/`):** `node --test tests/unit/abyss.test.js && PORT=4106 npx playwright test tests/e2e/abyss.spec.js`
 
-- [ ] 6.1 **Criar plano do abismo em `phaser/src/logic/abyss.js`**
+- [x] 6.1 **Criar plano do abismo em `phaser/src/logic/abyss.js`**
   - **Responsabilidade:** geometria e travessias.
   - **Contrato:** design.md §14
   - **Done:** função pura.
 
-- [ ] 6.2 **Testar plano em `phaser/tests/unit/abyss.test.js`**
+- [x] 6.2 **Testar plano em `phaser/tests/unit/abyss.test.js`**
   - **Responsabilidade:** 500 sementes: uma opção certa, valores diferentes, sem três posições iguais seguidas, `maxSkip` menor que 270. Com `simulateJump` a 30 e 60 fps e as DUAS opções presentes, existe faixa de saída de pelo menos 60 px para cada opção e nenhuma saída da ilha alcança a ilha seguinte.
   - **Contrato:** design.md §5 e §14
   - **Done:** os testes passam.
 
-- [ ] 6.3 **Criar fase em `phaser/src/scenes/abyss.js`**
+- [x] 6.3 **Criar fase em `phaser/src/scenes/abyss.js`**
   - **Responsabilidade:** plataformas, queda com redemoinho, troca do Saci e rodapé com a conta.
   - **Contrato:** design.md §6 e §14
   - **Done:** o jogador nunca pula a partir da plataforma errada; depois do acerto a outra opção não pune.
 
-- [ ] 6.4 **Criar e2e do abismo em `phaser/tests/e2e/abyss.spec.js`**
+- [x] 6.4 **Criar e2e do abismo em `phaser/tests/e2e/abyss.spec.js`**
   - **Responsabilidade:** uma travessia real por teclado, um erro com volta e lâmpada perdida, o resto com `teleport` sobre a opção certa.
   - **Contrato:** design.md §10 e §14
   - **Done:** o arquivo passa duas vezes seguidas.
 
-- [ ] 6.5 **Commit + push do grupo 6** (orquestrador)
+- [x] 6.5 **Commit + push do grupo 6** (orquestrador)
   - **Comando:** `git add phaser/src/logic/abyss.js phaser/src/scenes/abyss.js phaser/tests/unit/abyss.test.js phaser/tests/e2e/abyss.spec.js && git commit -m "feat(phaser): abismo do Saci" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 
@@ -380,27 +380,27 @@
 - **Arquivos permitidos (em `phaser/`):** `src/audio/audio.js`, `src/audio/synth.js`, `src/audio/songs.js`, `tests/unit/audio.test.js`
 - **Validar sozinho (em `phaser/`):** `node --test tests/unit/audio.test.js && PORT=4109 npx playwright test tests/e2e/smoke.spec.js`
 
-- [ ] 9.1 **Criar sintetizador em `phaser/src/audio/synth.js`**
+- [x] 9.1 **Criar sintetizador em `phaser/src/audio/synth.js`**
   - **Responsabilidade:** vozes, ruído, envelopes e os 16 efeitos.
   - **Contrato:** design.md §17
   - **Done:** todos os nomes de §9 existem.
 
-- [ ] 9.2 **Compor músicas em `phaser/src/audio/songs.js`**
+- [x] 9.2 **Compor músicas em `phaser/src/audio/songs.js`**
   - **Responsabilidade:** 6 músicas originais em dados puros, com pelo menos 16 tempos e duas trilhas.
   - **Contrato:** design.md §17
   - **Done:** nenhuma nota passa do fim do laço.
 
-- [ ] 9.3 **Substituir stub de áudio em `phaser/src/audio/audio.js`**
+- [x] 9.3 **Substituir stub de áudio em `phaser/src/audio/audio.js`**
   - **Responsabilidade:** agendador, volumes e ciclo de vida, com a mesma API do stub.
   - **Contrato:** design.md §9 e §17
   - **Done:** sem `AudioContext`, nenhuma chamada gera erro.
 
-- [ ] 9.4 **Testar áudio em `phaser/tests/unit/audio.test.js`**
+- [x] 9.4 **Testar áudio em `phaser/tests/unit/audio.test.js`**
   - **Responsabilidade:** dados musicais, nomes e estados com contexto falso.
   - **Contrato:** design.md §17
   - **Done:** os testes passam e o smoke continua verde.
 
-- [ ] 9.5 **Commit + push do grupo 9** (orquestrador)
+- [x] 9.5 **Commit + push do grupo 9** (orquestrador)
   - **Comando:** `git add phaser/src/audio/audio.js phaser/src/audio/synth.js phaser/src/audio/songs.js phaser/tests/unit/audio.test.js && git commit -m "feat(phaser): música e efeitos sintetizados" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 
