@@ -131,22 +131,22 @@
 - **Arquivos permitidos (em `phaser/`):** `src/art/characters.js`, `src/art/creatures.js`, `tests/e2e/art-characters.spec.js`
 - **Validar sozinho (em `phaser/`):** `PORT=4102 npx playwright test tests/e2e/art-characters.spec.js`
 
-- [ ] 2.1 **Desenhar Cirilo, Tainá, lenhador e retratos em `phaser/src/art/characters.js`**
+- [x] 2.1 **Desenhar Cirilo, Tainá, lenhador e retratos em `phaser/src/art/characters.js`**
   - **Responsabilidade:** `bakeCharacters(scene)` com todos os quadros. Silhueta clara, rosto expressivo, corrida com braços e pernas alternados.
   - **Contrato:** design.md §4 e §7
   - **Done:** as chaves saem de `missingTextures` e os quadros da corrida são visivelmente diferentes.
 
-- [ ] 2.2 **Desenhar criaturas em `phaser/src/art/creatures.js`**
+- [x] 2.2 **Desenhar criaturas em `phaser/src/art/creatures.js`**
   - **Responsabilidade:** `bakeCreatures(scene)`. Cada figura é reconhecível em 64 px. Saci sem cachimbo, Curupira com pés para trás, Boitatá sábio.
   - **Contrato:** design.md §4 e §7
   - **Done:** as chaves saem de `missingTextures`.
 
-- [ ] 2.3 **Criar galeria de verificação em `phaser/tests/e2e/art-characters.spec.js`**
+- [x] 2.3 **Criar galeria de verificação em `phaser/tests/e2e/art-characters.spec.js`**
   - **Responsabilidade:** montar uma cena vazia pelo gancho, exibir todos os quadros sobre fundo claro e escuro e salvar capturas. Conferir tamanho e pixels não vazios por quadro.
   - **Contrato:** design.md §10 e §11
   - **Done:** o teste passa e o agente revisou as capturas em pelo menos duas rodadas de melhoria.
 
-- [ ] 2.4 **Commit + push do grupo 2** (orquestrador)
+- [x] 2.4 **Commit + push do grupo 2** (orquestrador)
   - **Comando:** `git add phaser/src/art/characters.js phaser/src/art/creatures.js phaser/tests/e2e/art-characters.spec.js && git commit -m "feat(phaser): arte de personagens e criaturas" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 
