@@ -158,27 +158,27 @@
 - **Arquivos permitidos (em `phaser/`):** `src/art/scenery.js`, `src/art/props.js`, `src/art/icons.js`, `tests/e2e/art-scenery.spec.js`
 - **Validar sozinho (em `phaser/`):** `PORT=4103 npx playwright test tests/e2e/art-scenery.spec.js`
 
-- [ ] 3.1 **Desenhar cenários em `phaser/src/art/scenery.js`**
+- [x] 3.1 **Desenhar cenários em `phaser/src/art/scenery.js`**
   - **Responsabilidade:** `bakeScenery(scene)`. Profundidade por cor: longe claro e frio, perto saturado e escuro. Variação por `createRng` com semente fixa.
   - **Contrato:** design.md §4 e §7
   - **Done:** camadas de 854 repetem sem emenda visível em captura com `tilePositionX = 427`.
 
-- [ ] 3.2 **Desenhar objetos em `phaser/src/art/props.js`**
+- [x] 3.2 **Desenhar objetos em `phaser/src/art/props.js`**
   - **Responsabilidade:** `bakeProps(scene)`. Topo de `crate`, `log`, `island` e `option` coincide com y=0 da textura.
   - **Contrato:** design.md §7
   - **Done:** as chaves saem de `missingTextures`; `block` tem 8 cores distinguíveis também por marca.
 
-- [ ] 3.3 **Desenhar ícones em `phaser/src/art/icons.js`**
+- [x] 3.3 **Desenhar ícones em `phaser/src/art/icons.js`**
   - **Responsabilidade:** `bakeIcons(scene)` com traço grosso e uniforme.
   - **Contrato:** design.md §7
   - **Done:** cada ícone é legível em 28 px na captura.
 
-- [ ] 3.4 **Criar galeria de verificação em `phaser/tests/e2e/art-scenery.spec.js`**
+- [x] 3.4 **Criar galeria de verificação em `phaser/tests/e2e/art-scenery.spec.js`**
   - **Responsabilidade:** exibir camadas compostas por fase, objetos e ícones; salvar capturas; conferir tamanho e pixels não vazios.
   - **Contrato:** design.md §10 e §11
   - **Done:** o teste passa e o agente revisou as capturas em pelo menos duas rodadas de melhoria.
 
-- [ ] 3.5 **Commit + push do grupo 3** (orquestrador)
+- [x] 3.5 **Commit + push do grupo 3** (orquestrador)
   - **Comando:** `git add phaser/src/art/scenery.js phaser/src/art/props.js phaser/src/art/icons.js phaser/tests/e2e/art-scenery.spec.js && git commit -m "feat(phaser): arte de cenário, objetos e ícones" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 

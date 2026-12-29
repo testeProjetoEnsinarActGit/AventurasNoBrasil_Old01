@@ -609,6 +609,8 @@ export function solveStairs(board); // -> [{piece,r,x,y}] que completa o tabulei
 - `audio.js` tem import estático: um erro de sintaxe nele derruba o jogo inteiro.
 - Na onda paralela, o smoke exige `loadFailures` vazio: arquivo quebrado de outro grupo faz esse teste falhar.
 
+- **Posições de camada usadas por G3 (y do topo):** praia: `clouds` 22, `hills` 150, `sea-far` 290, `wave` 322 e 356, `palms` 150, `sand` 400. Abismo: `mountains` 196, `jungle` 236, `mist` 372. Vitória: `city` 180. `riverbank`, `temple`, `map-bg` e `deck` são telas fixas. `temple` precisa de `sky-night` atrás. O `gate` quadro 1 tem o vão transparente.
+
 ## Risks / Trade-offs
 
 - [Ajuste interno de `Frame` em `bakeSheet` usa campos não documentados] → versão do Phaser fixada em arquivo; teste e2e confere que `cirilo` mede 64x80 na tela.
