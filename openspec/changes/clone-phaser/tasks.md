@@ -247,32 +247,32 @@
 - **Arquivos permitidos (em `phaser/`):** `src/logic/woodcutters.js`, `src/scenes/beach.js`, `src/scenes/woodcutters.js`, `tests/unit/woodcutters.test.js`, `tests/e2e/beach.spec.js`
 - **Validar sozinho (em `phaser/`):** `node --test tests/unit/woodcutters.test.js && PORT=4105 npx playwright test tests/e2e/beach.spec.js`
 
-- [ ] 5.1 **Criar regras dos lenhadores em `phaser/src/logic/woodcutters.js`**
+- [x] 5.1 **Criar regras dos lenhadores em `phaser/src/logic/woodcutters.js`**
   - **Responsabilidade:** geração e avaliação dos dois níveis.
   - **Contrato:** design.md §13
   - **Done:** função pura, com estado imutável.
 
-- [ ] 5.2 **Testar regras em `phaser/tests/unit/woodcutters.test.js`**
+- [x] 5.2 **Testar regras em `phaser/tests/unit/woodcutters.test.js`**
   - **Responsabilidade:** 500 sementes por nível, exemplo do contrato e todos os `outcome`.
   - **Contrato:** design.md §13
   - **Done:** os testes passam.
 
-- [ ] 5.3 **Criar praia em `phaser/src/scenes/beach.js`**
+- [x] 5.3 **Criar praia em `phaser/src/scenes/beach.js`**
   - **Responsabilidade:** fase com camadas, ondas, caranguejos, pássaros, diálogos e ligação com o desafio.
   - **Contrato:** design.md §6 e §13
   - **Done:** com 4 caranguejos o desafio não abre; com 6 abre.
 
-- [ ] 5.4 **Criar desafio em `phaser/src/scenes/woodcutters.js`**
+- [x] 5.4 **Criar desafio em `phaser/src/scenes/woodcutters.js`**
   - **Responsabilidade:** quadro do Curupira com os dois níveis e dicas nas rodadas novas.
   - **Contrato:** design.md §6 e §13
   - **Done:** jogável só com teclado e só com toque.
 
-- [ ] 5.5 **Criar e2e da praia em `phaser/tests/e2e/beach.spec.js`**
+- [x] 5.5 **Criar e2e da praia em `phaser/tests/e2e/beach.spec.js`**
   - **Responsabilidade:** recolher ao menos um caranguejo por teclado, os outros com `teleport`; testar bloqueio com 4; resolver os níveis por toque nos cartões; confirmar `beach` em `save.done`.
   - **Contrato:** design.md §10 e §13
   - **Done:** o arquivo passa duas vezes seguidas.
 
-- [ ] 5.6 **Commit + push do grupo 5** (orquestrador)
+- [x] 5.6 **Commit + push do grupo 5** (orquestrador)
   - **Comando:** `git add phaser/src/logic/woodcutters.js phaser/src/scenes/beach.js phaser/src/scenes/woodcutters.js phaser/tests/unit/woodcutters.test.js phaser/tests/e2e/beach.spec.js && git commit -m "feat(phaser): praia da chegada e desafio dos lenhadores" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 
