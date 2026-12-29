@@ -348,27 +348,27 @@
 - **Arquivos permitidos (em `phaser/`):** `src/logic/stairs.js`, `src/scenes/stairs.js`, `tests/unit/stairs.test.js`, `tests/e2e/stairs.spec.js`
 - **Validar sozinho (em `phaser/`):** `node --test tests/unit/stairs.test.js && PORT=4108 npx playwright test tests/e2e/stairs.spec.js`
 
-- [ ] 8.1 **Criar tabuleiro e solver em `phaser/src/logic/stairs.js`**
+- [x] 8.1 **Criar tabuleiro e solver em `phaser/src/logic/stairs.js`**
   - **Responsabilidade:** formas, rotação, encaixe e solver.
   - **Contrato:** design.md §16
   - **Done:** função pura; o solver responde em menos de 50 ms nos 3 puzzles.
 
-- [ ] 8.2 **Testar tabuleiro em `phaser/tests/unit/stairs.test.js`**
+- [x] 8.2 **Testar tabuleiro em `phaser/tests/unit/stairs.test.js`**
   - **Responsabilidade:** 4 giros voltam à forma inicial; encaixe inválido; soluções do contrato resolvem; tabuleiro sem saída retorna `null`.
   - **Contrato:** design.md §16
   - **Done:** os testes passam.
 
-- [ ] 8.3 **Criar fase em `phaser/src/scenes/stairs.js`**
+- [x] 8.3 **Criar fase em `phaser/src/scenes/stairs.js`**
   - **Responsabilidade:** arraste, prévia, rotação, subida de Cirilo e abertura do portão.
   - **Contrato:** design.md §6 e §16
   - **Done:** jogável só com teclado e só com toque.
 
-- [ ] 8.4 **Criar e2e da escadaria em `phaser/tests/e2e/stairs.spec.js`**
+- [x] 8.4 **Criar e2e da escadaria em `phaser/tests/e2e/stairs.spec.js`**
   - **Responsabilidade:** um encaixe inválido, uma dica, os 3 puzzles por arraste e `stairs` em `save.done`.
   - **Contrato:** design.md §10 e §16
   - **Done:** o arquivo passa duas vezes seguidas.
 
-- [ ] 8.5 **Commit + push do grupo 8** (orquestrador)
+- [x] 8.5 **Commit + push do grupo 8** (orquestrador)
   - **Comando:** `git add phaser/src/logic/stairs.js phaser/src/scenes/stairs.js phaser/tests/unit/stairs.test.js phaser/tests/e2e/stairs.spec.js && git commit -m "feat(phaser): escadaria do Boitatá" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 
