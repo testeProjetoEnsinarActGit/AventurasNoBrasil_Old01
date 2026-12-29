@@ -316,27 +316,27 @@
 - **Arquivos permitidos (em `phaser/`):** `src/logic/river.js`, `src/scenes/river.js`, `tests/unit/river.test.js`, `tests/e2e/river.spec.js`
 - **Validar sozinho (em `phaser/`):** `node --test tests/unit/river.test.js && PORT=4107 npx playwright test tests/e2e/river.spec.js`
 
-- [ ] 7.1 **Criar interpretador e solver em `phaser/src/logic/river.js`**
+- [x] 7.1 **Criar interpretador e solver em `phaser/src/logic/river.js`**
   - **Responsabilidade:** dados dos 4 puzzles, execução e solver.
   - **Contrato:** design.md §15
   - **Done:** função pura.
 
-- [ ] 7.2 **Testar interpretador em `phaser/tests/unit/river.test.js`**
+- [x] 7.2 **Testar interpretador em `phaser/tests/unit/river.test.js`**
   - **Responsabilidade:** custos mínimos 3, 4, 9 e 10; sem `X3` 12 e 13 nos puzzles 3 e 4; cada `outcome`; `failBlock` correto.
   - **Contrato:** design.md §15
   - **Done:** os testes passam.
 
-- [ ] 7.3 **Criar fase em `phaser/src/scenes/river.js`**
+- [x] 7.3 **Criar fase em `phaser/src/scenes/river.js`**
   - **Responsabilidade:** grade, painel de blocos, animação da canoa, destaque do bloco em execução e dicas.
   - **Contrato:** design.md §6 e §15
   - **Done:** o programa permanece após uma batida.
 
-- [ ] 7.4 **Criar e2e do rio em `phaser/tests/e2e/river.spec.js`**
+- [x] 7.4 **Criar e2e do rio em `phaser/tests/e2e/river.spec.js`**
   - **Responsabilidade:** montar as soluções por toque, um puzzle por teclado, uma batida e a remoção de um bloco.
   - **Contrato:** design.md §10 e §15
   - **Done:** o arquivo passa duas vezes seguidas.
 
-- [ ] 7.5 **Commit + push do grupo 7** (orquestrador)
+- [x] 7.5 **Commit + push do grupo 7** (orquestrador)
   - **Comando:** `git add phaser/src/logic/river.js phaser/src/scenes/river.js phaser/tests/unit/river.test.js phaser/tests/e2e/river.spec.js && git commit -m "feat(phaser): rio da Iara" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 
