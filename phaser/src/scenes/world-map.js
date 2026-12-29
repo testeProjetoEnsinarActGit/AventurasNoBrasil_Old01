@@ -23,7 +23,19 @@ const ABOUT = {
   river: 'Programe a canoa',
   stairs: 'Monte a escada'
 };
-const feet = ([x, y]) => ({ x, y: y - 14 });
+const FEET = 14; // Cirilo pisa um pouco acima do centro do ponto
+const v = ([x, y]) => new Phaser.Math.Vector2(x, y);
+/** Trecho i da trilha, do ponto i ao seguinte (o último vai até a cidade). */
+const trailCurve = (i) => {
+  const [c1, c2, end] = TRAIL[i];
+  return new Phaser.Curves.CubicBezier(v(NODES[i]), v(c1), v(c2), v(end));
+};
+/** `at` de 0 a 3: parte inteira = trecho, fração = distância percorrida nele. */
+const onTrail = (at) => {
+  const i = Math.min(NODES.length - 2, Math.floor(at));
+  const { x, y } = trailCurve(i).getPointAt(at - i);
+  return { x, y: y - FEET };
+};
 
 export default class WorldMap extends BaseScene {
   constructor() {
@@ -46,8 +58,9 @@ export default class WorldMap extends BaseScene {
     const next = this.unlocked.find((id) => !save.done.includes(id));
     this.at = LEVELS.indexOf(start);
     this.cirilo = this.add.sprite(0, 0, 'cirilo').setOrigin(0.5, 1).setDepth(DEPTH.PLAYER).play('cirilo-idle');
-    const p = feet(NODES[this.at]);
+    const p = onTrail(this.at);
     this.cirilo.setPosition(p.x, p.y);
+    this.walking = null;
 
     panel(this, 262, 10, 330, 54, { radius: 27 });
     text(this, 427, 37, 'Mapa da Tainá', { size: 30 });
@@ -69,9 +82,8 @@ export default class WorldMap extends BaseScene {
 
   drawTrail(save) {
     const g = this.add.graphics().setDepth(DEPTH.MID);
-    const v = ([x, y]) => new Phaser.Math.Vector2(x, y);
-    TRAIL.forEach(([c1, c2, end], i) => {
-      const curve = new Phaser.Curves.CubicBezier(v(NODES[i]), v(c1), v(c2), v(end));
+    TRAIL.forEach((_, i) => {
+      const curve = trailCurve(i);
       const n = Math.floor(curve.getLength() / 24);
       const open = save.done.includes(LEVELS[i]);
       for (const { x, y } of curve.getSpacedPoints(n).slice(1, -1)) {
@@ -107,7 +119,7 @@ export default class WorldMap extends BaseScene {
   select(id) {
     const i = LEVELS.indexOf(id);
     if (!this.unlocked.includes(id)) {
-      toast(this, `Fase fechada! Primeiro complete: ${LEVEL_NAME[LEVELS[i - 1]]}.`, { y: 96, ms: 2200 });
+      toast(this, `Fase fechada! Primeiro complete: ${LEVEL_NAME[LEVELS[i - 1]]}.`, { y: 368, ms: 2200 });
       return;
     }
     this.selected = id;
@@ -116,31 +128,33 @@ export default class WorldMap extends BaseScene {
     this.walk(i);
   }
 
-  /** Segue a trilha nó a nó. */
+  /** Segue a curva da trilha até o ponto `to`, mesmo se o destino mudar no meio do caminho. */
   walk(to) {
     this.walking?.stop();
-    const path = [];
-    for (let k = this.at; k !== to; k += Math.sign(to - k)) path.push(k + Math.sign(to - k));
-    if (!path.length) path.push(to);
-    const step = () => {
-      const k = path.shift();
-      if (k === undefined) {
+    this.walking = null;
+    const length = (i) => trailCurve(i).getLength();
+    let distance = 0;
+    for (let i = 0; i < NODES.length - 1; i++) {
+      const covered = Math.min(i + 1, Math.max(this.at, to)) - Math.max(i, Math.min(this.at, to));
+      if (covered > 0) distance += covered * length(i);
+    }
+    if (distance < 1) {
+      this.cirilo.play('cirilo-idle');
+      return;
+    }
+    this.cirilo.play('cirilo-run', true);
+    this.walking = this.tweens.add({
+      targets: this, at: to, duration: dur(distance * 2.6),
+      onUpdate: () => {
+        const p = onTrail(this.at);
+        if (Math.abs(p.x - this.cirilo.x) > 0.1) this.cirilo.setFlipX(p.x < this.cirilo.x);
+        this.cirilo.setPosition(p.x, p.y);
+      },
+      onComplete: () => {
         this.walking = null;
         this.cirilo.play('cirilo-idle');
-        return;
       }
-      const p = feet(NODES[k]);
-      const distance = Phaser.Math.Distance.Between(this.cirilo.x, this.cirilo.y, p.x, p.y);
-      if (distance > 1) this.cirilo.setFlipX(p.x < this.cirilo.x).play('cirilo-run', true);
-      this.walking = this.tweens.add({
-        targets: this.cirilo, x: p.x, y: p.y, duration: dur(Math.max(1, distance * 2.6)),
-        onComplete: () => {
-          this.at = k;
-          step();
-        }
-      });
-    };
-    step();
+    });
   }
 
   getTestState() {

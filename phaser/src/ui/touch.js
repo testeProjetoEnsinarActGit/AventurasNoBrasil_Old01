@@ -1,7 +1,7 @@
 // Botões de toque: esquerda, direita e pulo. Suporta dedos simultâneos.
+// Só aparecem com ponteiro grosso (celular, tablet) ou depois do primeiro toque.
 import { Phaser } from '../phaser.js';
 import { C, DEPTH } from '../constants.js';
-import { flags } from '../core/flags.js';
 
 const BUTTONS = [
   { name: 'left', x: 52, y: 428, icon: 'icon-left', fill: C.paper },
@@ -10,8 +10,26 @@ const BUTTONS = [
 ];
 const R = 36;
 
+let touching = globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
+const listeners = new Set();
+const enable = () => {
+  if (touching) return;
+  touching = true;
+  listeners.forEach((fn) => fn());
+};
+globalThis.addEventListener?.('touchstart', enable, { capture: true, passive: true });
+
+/** A criança está jogando com o dedo? */
+export const isTouch = () => touching;
+
+/** Chama `fn` quando o primeiro toque acontecer nesta cena. */
+export function onTouch(scene, fn) {
+  if (touching) return;
+  listeners.add(fn);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => listeners.delete(fn));
+}
+
 export function createTouchControls(scene, input) {
-  if (!flags.test && !scene.sys.game.device.input.touch) return null;
   const releases = [];
   const boxes = BUTTONS.map(({ name, x, y, icon, fill }) => {
     const back = scene.add.graphics();
@@ -65,5 +83,8 @@ export function createTouchControls(scene, input) {
     scene.game.events.off(Phaser.Core.Events.BLUR, releaseAll);
   });
 
-  return { setVisible: (v) => boxes.forEach((b) => b.setVisible(v)) };
+  const setVisible = (value) => boxes.forEach((b) => b.setVisible(value));
+  setVisible(touching);
+  onTouch(scene, () => setVisible(true));
+  return { setVisible };
 }

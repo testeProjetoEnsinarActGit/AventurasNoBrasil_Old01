@@ -139,7 +139,7 @@ const PAGES = {
 };
 
 test('arte própria: chaves, tamanhos e quadros', async ({ page }, info) => {
-  await open(page);
+  await open(page, { rs: 2 }); // a galeria usa zoom 2 e mede a textura em resolução dupla
   await expectOwnArt(page);
   for (const [name, rows] of Object.entries(PAGES)) {
     for (const [tone, background] of [['claro', '#d9f6ff'], ['escuro', '#1b1b4b']]) {

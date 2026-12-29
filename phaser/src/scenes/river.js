@@ -156,12 +156,16 @@ export default class River extends LevelScene {
 
   createCanoe(start) {
     const paddle = this.add.graphics();
-    paddle.lineStyle(7, C.ink).lineBetween(0, 6, 0, 26);
-    paddle.lineStyle(3, 0xe8c080).lineBetween(0, 6, 0, 26);
-    paddle.fillStyle(C.ink).fillEllipse(0, 29, 11, 15);
-    paddle.fillStyle(C.coral).fillEllipse(0, 29, 7, 11);
+    // Remo de duas pás, atravessado por cima do casco para aparecer inteiro na água.
+    paddle.lineStyle(9, C.ink).lineBetween(0, -24, 0, 24);
+    paddle.lineStyle(4, 0xffe2a8).lineBetween(0, -24, 0, 24);
+    for (const y of [-27, 27]) {
+      paddle.fillStyle(C.ink).fillEllipse(0, y, 17, 21);
+      paddle.fillStyle(C.coral).fillEllipse(0, y, 11, 15);
+      paddle.fillStyle(C.white, 0.5).fillEllipse(-2, y - 3, 3, 6);
+    }
     this.paddle = paddle;
-    this.canoe = this.keep(this.add.container(0, 0, [paddle, this.add.image(0, 0, 'canoe')]), DEPTH.PLAYER);
+    this.canoe = this.keep(this.add.container(0, 0, [this.add.image(0, 0, 'canoe'), paddle]), DEPTH.PLAYER);
     this.placeCanoe(start);
   }
 

@@ -62,7 +62,7 @@ export const SLIDES = {
     {
       bg: 'sky-dusk', move: 'zoomOut',
       actors: [...land('mountains'), who('saci', 'saci-cheer', 540, 322, 2.6, true), hero(290, 322, 'cirilo-cheer')],
-      text: 'O Saci solta uma gargalhada: “Você pensa rápido, hein? Toma seu chapéu de volta!” E some num redemoinho.'
+      text: 'O Saci solta uma gargalhada: “Você pensa rápido, hein? Toma sua bússola de volta!” E some num redemoinho.'
     },
     {
       bg: 'sky-day', move: 'panLeft',

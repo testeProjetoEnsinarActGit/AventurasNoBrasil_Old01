@@ -128,7 +128,7 @@ const map = () => [
 ];
 
 test('texturas do grupo: tamanhos, pixels, topos sólidos, vãos e emendas', async ({ page }) => {
-  await open(page);
+  await open(page, { rs: 2 }); // galerias com zoom 2 e capturas em alta
   const s = await state(page);
   const textures = await myTextures(page);
   const keys = Object.keys(textures);
@@ -218,7 +218,7 @@ test('texturas do grupo: tamanhos, pixels, topos sólidos, vãos e emendas', asy
 });
 
 test('galeria: camadas deslocadas em 427 sem emenda', async ({ page }, testInfo) => {
-  await open(page);
+  await open(page, { rs: 2 }); // galerias com zoom 2 e capturas em alta
   const textures = await myTextures(page);
   for (const key of [...TILEABLE, ...OTHERS]) {
     const [w, h] = textures[key];
@@ -232,7 +232,7 @@ test('galeria: camadas deslocadas em 427 sem emenda', async ({ page }, testInfo)
 });
 
 test('galeria: composições por fase', async ({ page }, testInfo) => {
-  await open(page);
+  await open(page, { rs: 2 }); // galerias com zoom 2 e capturas em alta
   const scenes = {
     'praia-inicio': beach(0), 'praia-meio': beach(1300), 'praia-fim': beach(2900), 'abismo-inicio': abyss(0), 'abismo-meio': abyss(1900),
     rio: river(), escadaria: stairs(), menu: menu('Aventuras no Brasil'), vitoria: victory(), mapa: map()
@@ -245,7 +245,7 @@ test('galeria: composições por fase', async ({ page }, testInfo) => {
 });
 
 test('galeria: objetos ampliados e ícones em 28 px', async ({ page }, testInfo) => {
-  await open(page);
+  await open(page, { rs: 2 }); // galerias com zoom 2 e capturas em alta
   const textures = await myTextures(page);
   const props = Object.entries(textures).filter(([k]) => !k.startsWith('icon-') && ![...TILEABLE, ...OTHERS].includes(k));
   const sheets = [['box', 0, 0, 854, 480, 0x8fc7b8]].map((bg) => [bg]);

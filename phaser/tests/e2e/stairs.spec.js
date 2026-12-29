@@ -207,7 +207,7 @@ test.describe('dedo', () => {
 
 test('diálogo do Boitatá e o clímax, quadro a quadro', async ({ page }, testInfo) => {
   test.setTimeout(420_000);
-  await start(page, { fast: false }, {});
+  await start(page, { fast: false, rs: 2 }, {});
   await page.waitForFunction(() => window.__game.state().targets['dialog.next']);
   await frames(page, 45);
   await shot(page, testInfo, 'dialogo');

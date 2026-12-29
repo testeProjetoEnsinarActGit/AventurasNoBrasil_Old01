@@ -1,12 +1,15 @@
 // Apoio aos testes e2e. Sempre por condição, nunca por espera fixa.
 import { expect } from '@playwright/test';
 
-/** Abre o jogo com ?test=1 e espera ficar pronto. opts.save passa por setSave. */
-export async function open(page, { fast = true, seed = 7, save, query = '' } = {}) {
+/**
+ * Abre o jogo com ?test=1 e espera ficar pronto. opts.save passa por setSave.
+ * rs=1 (padrão) desenha em 854x480 e deixa o teste rápido; capturas de revisão pedem rs: 2.
+ */
+export async function open(page, { fast = true, seed = 7, save, query = '', rs = 1 } = {}) {
   page.on('pageerror', (error) => {
     throw error;
   });
-  const params = `test=1&mute=1&seed=${seed}${fast ? '&fast=1' : ''}${query ? `&${query.replace(/^[?&]/, '')}` : ''}`;
+  const params = `test=1&mute=1&rs=${rs}&seed=${seed}${fast ? '&fast=1' : ''}${query ? `&${query.replace(/^[?&]/, '')}` : ''}`;
   await page.goto(`/?${params}`);
   await page.waitForFunction(() => window.__game?.state().ready);
   if (save) {

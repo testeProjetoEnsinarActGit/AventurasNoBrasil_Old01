@@ -244,7 +244,7 @@ test('dez travessias: troca do Saci, lâmpada de volta e final com a Tainá', as
 });
 
 test('introdução do Saci trava Cirilo até o fim da conversa', async ({ page }, testInfo) => {
-  await start(page, {}, { fast: false });
+  await start(page, {}, { fast: false, rs: 2 });
   await page.waitForFunction(() => window.__game.state().targets['dialog.next']);
   expect((await view(page)).locked).toBe(true);
   await frames(page, 90);

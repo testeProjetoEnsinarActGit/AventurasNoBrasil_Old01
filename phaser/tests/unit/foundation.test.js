@@ -143,3 +143,53 @@ test('servidor: MIME correto e nada fora de phaser/', async (t) => {
   assert.equal((await get('/')).statusCode, 200);
   for (const path of ['/../README.md', '/%2e%2e/README.md', '/..%5cREADME.md']) assert.notEqual((await get(path)).statusCode, 200, path);
 });
+
+/** createInput com uma cena falsa: relógio e tecla de pulo controlados pelo teste. */
+async function fakeInput() {
+  globalThis.Phaser ??= {
+    Scenes: { Events: { PAUSE: 'pause', RESUME: 'resume', SHUTDOWN: 'shutdown' } },
+    Core: { Events: { BLUR: 'blur' } }
+  };
+  const { createInput } = await import('../../src/core/input.js');
+  const on = () => {};
+  let keydown;
+  const scene = {
+    time: { now: 1000 },
+    input: { keyboard: { addKeys: () => ({}), on: (name, fn) => { keydown = fn; } } },
+    events: { on, once: on, off: on },
+    game: { events: { on, off: on } }
+  };
+  const input = createInput(scene);
+  return { input, scene, press: () => keydown({ keyCode: 32, repeat: false }) };
+}
+
+test('pulo pedido sobrevive a um quadro mais longo que o buffer', async () => {
+  const { input, scene, press } = await fakeInput();
+  press();
+  scene.time.now += 400; // quadro muito lento entre o evento e o primeiro tick
+  assert.equal(input.consumeJump(), true);
+  assert.equal(input.consumeJump(), false);
+});
+
+test('pulo apertado cedo no ar expira depois do primeiro tick e do buffer', async () => {
+  const { input, scene, press } = await fakeInput();
+  press();
+  scene.time.now += 16;
+  input.endTick(); // no ar: o jogador não consome
+  scene.time.now += PHYS.BUFFER_MS;
+  input.endTick();
+  assert.equal(input.consumeJump(), false);
+});
+
+test('dentro do buffer o pulo vale em um tick seguinte; travar descarta', async () => {
+  const { input, scene, press } = await fakeInput();
+  press();
+  scene.time.now += 50;
+  input.endTick();
+  scene.time.now += 50;
+  assert.equal(input.consumeJump(), true);
+  press();
+  input.lock(true);
+  input.lock(false);
+  assert.equal(input.consumeJump(), false);
+});

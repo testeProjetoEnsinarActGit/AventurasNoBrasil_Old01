@@ -16,6 +16,7 @@ export function createPlayer(scene, x, y, input) {
   let locked = false;
   let jumping = false;
   let coyoteUntil = -1;
+  let leftGround = false; // já houve um tick no ar desde o último chão
   let wasAirborne = false;
   let fallSpeed = 0;
   let pose = null; // {key, until}
@@ -35,7 +36,8 @@ export function createPlayer(scene, x, y, input) {
   player.tick = (delta) => {
     const body = player.body;
     const now = scene.time.now;
-    const dt = Math.min(delta, 50) / 1000;
+    // Delta inteiro: a velocidade para no alvo, e um corte aqui deixaria o aparelho lento mais mole.
+    const dt = delta / 1000;
     player.grounded = body.blocked.down && body.velocity.y >= 0;
 
     if (player.grounded) {
@@ -56,17 +58,21 @@ export function createPlayer(scene, x, y, input) {
     body.setVelocityX(Math.abs(goal - vx) <= step ? goal : vx + Math.sign(goal - vx) * step);
     if (dir) player.setFlipX(dir < 0);
 
-    if (!locked && now <= coyoteUntil && input.consumeJump()) {
+    // Como o buffer, o coyote vale pelo menos no primeiro tick fora do chão.
+    const coyote = coyoteUntil >= 0 && (now <= coyoteUntil || !leftGround);
+    leftGround = !player.grounded;
+    if (!locked && coyote && input.consumeJump()) {
       body.setVelocityY(-PHYS.JUMP);
       jumping = true;
       coyoteUntil = -1;
       player.grounded = false;
       audio.playSfx('jump');
-    }
-    if (jumping && body.velocity.y < 0 && !input.jumpHeld) {
+    } else if (jumping && body.velocity.y < 0 && !input.jumpHeld) {
+      // O corte só vale a partir do tick seguinte: um toque solto entre dois quadros lentos ainda pula.
       body.setVelocityY(body.velocity.y * PHYS.JUMP_CUT);
       jumping = false;
     }
+    input.endTick();
 
     if (pose && now < pose.until) play(pose.key);
     else if (!player.grounded) play(body.velocity.y < 0 ? 'cirilo-jump' : 'cirilo-fall');

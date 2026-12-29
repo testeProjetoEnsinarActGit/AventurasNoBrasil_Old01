@@ -110,11 +110,11 @@ export function button(scene, { x, y, w = 200, h = 60, label, icon, color = C.go
     layout();
     return box;
   };
-  box.setColor = (value) => {
-    current = value;
+  box.setColor = (next) => {
+    current = next;
     if (caption) {
       caption.destroy();
-      makeCaption(value);
+      makeCaption(value); // o texto é o mesmo; só o contraste muda com a cor
     }
     paint();
     layout();

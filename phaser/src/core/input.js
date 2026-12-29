@@ -9,11 +9,16 @@ export function createInput(scene) {
   const keys = keyboard.addKeys('LEFT,RIGHT,UP,A,D,W,SPACE');
   const virtual = { left: false, right: false, jump: false };
   let locked = false;
+  // Pulo pedido: vale por BUFFER_MS, mas nunca expira sem ter passado por um tick.
+  // O evento chega com o relógio do quadro anterior, e um quadro lento pode durar mais que o buffer.
   let bufferUntil = -1;
+  let sampled = false;
 
   const blocked = () => locked || scene.dialogOpen;
   const bufferJump = () => {
-    if (!blocked()) bufferUntil = scene.time.now + PHYS.BUFFER_MS;
+    if (blocked()) return;
+    bufferUntil = scene.time.now + PHYS.BUFFER_MS;
+    sampled = false;
   };
 
   // O pulo entra por evento, para não perder toques rápidos.
@@ -41,9 +46,14 @@ export function createInput(scene) {
     get right() { return !blocked() && (keys.RIGHT.isDown || keys.D.isDown || virtual.right); },
     get jumpHeld() { return !blocked() && (keys.SPACE.isDown || keys.UP.isDown || keys.W.isDown || virtual.jump); },
     consumeJump() {
-      if (blocked() || bufferUntil < 0 || scene.time.now > bufferUntil) return false;
+      if (blocked() || bufferUntil < 0 || (sampled && scene.time.now > bufferUntil)) return false;
       bufferUntil = -1;
       return true;
+    },
+    /** O jogador chama no fim de cada tick: só daqui em diante o pedido pode expirar. */
+    endTick() {
+      sampled = true;
+      if (scene.time.now > bufferUntil) bufferUntil = -1;
     },
     setVirtual(name, down) {
       if (name === 'jump' && down && !virtual.jump) bufferJump();

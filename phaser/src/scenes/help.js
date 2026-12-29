@@ -36,16 +36,35 @@ export default class Help extends BaseScene {
       { icons: ['icon-jump'], label: 'Pular: espaço, seta para cima ou W' },
       { icons: ['icon-pause'], label: 'Pausar: P ou Esc' }
     ];
-    [[60, 308], [380, 308], [60, 354]].forEach(([x, y], i) => {
+    [[60, 298], [380, 298], [60, 334]].forEach(([x, y], i) => {
       const { icons, label } = keys[i];
       icons.forEach((icon, k) => this.add.image(x + 14 + k * 34, y, icon).setDisplaySize(32, 32).setDepth(DEPTH.HUD));
       text(this, x + icons.length * 34 + 6, y, label, { size: 18, origin: [0, 0.5] });
     });
-    this.add.image(394, 354, 'icon-bulb').setDisplaySize(32, 32).setDepth(DEPTH.HUD);
-    text(this, 420, 354, 'Lâmpadas são ideias. Errar ensina!', { size: 18, origin: [0, 0.5] });
+    this.add.image(394, 334, 'icon-bulb').setDisplaySize(32, 32).setDepth(DEPTH.HUD);
+    text(this, 420, 334, 'Lâmpadas são ideias. Errar ensina!', { size: 18, origin: [0, 0.5] });
+    this.touchRow(370);
 
-    const back = button(this, { x: W / 2, y: 418, w: 240, h: 60, label: 'Voltar', icon: 'icon-back', name: 'help.back', onTap: () => this.closeOverlay() });
+    const back = button(this, { x: W / 2, y: 426, w: 240, h: 56, label: 'Voltar', icon: 'icon-back', name: 'help.back', onTap: () => this.closeOverlay() });
     createFocus(this, [{ obj: back, activate: back.activate }]);
     this.input.keyboard.on('keydown-ESC', () => this.closeOverlay());
+  }
+
+  /** Os mesmos botões redondos que aparecem na tela de toque, mais a pausa do alto. */
+  touchRow(y) {
+    const dots = this.add.graphics().setDepth(DEPTH.HUD);
+    const key = (x, icon, fill = C.paper) => {
+      dots.fillStyle(fill).fillCircle(x, y, 17).lineStyle(3, C.ink).strokeCircle(x, y, 17);
+      this.add.image(x, y, icon).setDisplaySize(24, 24).setDepth(DEPTH.HUD + 1);
+    };
+    const say = (x, label) => text(this, x, y, label, { size: 18, origin: [0, 0.5] });
+    say(60, 'No toque:');
+    key(172, 'icon-left');
+    key(210, 'icon-right');
+    say(234, 'andar');
+    key(330, 'icon-jump', C.gold);
+    say(354, 'pular (andar junto também)');
+    key(636, 'icon-pause');
+    say(660, 'pausar');
   }
 }

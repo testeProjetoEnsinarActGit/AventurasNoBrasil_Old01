@@ -90,8 +90,8 @@ export default class Stairs extends LevelScene {
       for (let x = 70; x < 290; x += 40) g.lineStyle(2, C.ink, 0.35).lineBetween(x, 8, x, 40);
     }).setPosition(22, BASE_Y).setDepth(2);
 
-    this.guardianGlow = this.add.ellipse(196, 448, 190, 62, 0xffa04a, 0.28).setDepth(3);
-    this.guardian = this.add.sprite(196, 446, 'boitata', 0).setDepth(4).setScale(0.6);
+    this.guardianGlow = this.add.ellipse(234, 444, 290, 76, 0xffa04a, 0.28).setDepth(3);
+    this.guardian = this.add.sprite(234, 428, 'boitata', 0).setDepth(4).setScale(0.92);
     this.play(this.guardian, 'boitata-idle');
     this.tweens.add({ targets: this.guardianGlow, alpha: 0.5, yoyo: true, repeat: -1, duration: dur(1100) });
   }
@@ -111,8 +111,8 @@ export default class Stairs extends LevelScene {
     this.counterParts = [counterBack, this.counter];
 
     this.tray = panel(this, 358, 64, 480, 326, { fill: 0xfbeccb });
-    this.trayTitle = text(this, 598, 88, 'Arraste as peças até a escada', { size: 20 });
-    this.trayFoot = text(this, 598, 372, '', { size: 18, color: 0x5c4a7a });
+    this.trayTitle = text(this, 598, 83, 'Arraste as peças até a escada', { size: 20 });
+    this.trayFoot = text(this, 598, 374, '', { size: 18, color: 0x5c4a7a });
 
     const y = 438;
     this.rotateButton = button(this, { x: 476, y, w: 112, h: 56, label: 'Girar', icon: 'icon-rotate', size: 22, color: C.sky, name: 'stairs.rotate', onTap: () => this.rotateSelected() });
@@ -142,7 +142,7 @@ export default class Stairs extends LevelScene {
     this.pieces = [];
     rows.forEach((cols, row) => {
       for (let col = 0; col < cols; col++, i++) {
-        const slot = { x: 362 + (472 / cols) * (col + 0.5), y: rows.length === 1 ? 224 : 165 + row * 134, w: Math.min(114, 472 / cols - 8), h: rows.length === 1 ? 160 : 128 };
+        const slot = { x: 362 + (472 / cols) * (col + 0.5), y: rows.length === 1 ? 224 : 161 + row * 128, w: Math.min(114, 472 / cols - 8), h: rows.length === 1 ? 160 : 120 };
         this.pieces.push(this.createPiece(i, slot));
       }
     });

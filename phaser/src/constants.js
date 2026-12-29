@@ -1,4 +1,6 @@
-export const W = 854, H = 480, RENDER_SCALE = 2;
+export const W = 854, H = 480;
+// ?rs=1 desenha em 854x480 (testes e aparelho fraco); o padrão é 1708x960.
+export const RENDER_SCALE = new URLSearchParams(globalThis.location?.search ?? '').get('rs') === '1' ? 1 : 2;
 export const FONT = '"Trebuchet MS", "Segoe UI", Verdana, sans-serif';
 export const LEVELS = ['beach', 'abyss', 'river', 'stairs'];
 export const LEVEL_SCENE = { beach: 'Beach', abyss: 'Abyss', river: 'River', stairs: 'Stairs' };

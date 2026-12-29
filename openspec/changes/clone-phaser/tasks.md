@@ -412,27 +412,27 @@
 - **Arquivos permitidos (em `phaser/`):** qualquer arquivo de `src/` e `tests/` já existente, e `index.html`. Não mude os dados de puzzle.
 - **Validar sozinho (em `phaser/`):** `npm test && PORT=4110 npx playwright test`
 
-- [ ] 10.1 **Resolver integração em `phaser/src/main.js`**
+- [x] 10.1 **Resolver integração em `phaser/src/main.js`**
   - **Responsabilidade:** jogar do menu à vitória, corrigir falhas e desvios relatados pelos grupos.
   - **Contrato:** design.md §18
   - **Done:** `missingTextures`, `loadFailures` e `errors` vazios em todas as cenas.
 
-- [ ] 10.2 **Polir visual em `phaser/src/scenes/beach.js`**
+- [x] 10.2 **Polir visual em `phaser/src/scenes/beach.js`**
   - **Responsabilidade:** revisar capturas de TODAS as cenas em 854x480 e 1708x960; corrigir sobreposição, corte de texto, contraste, escala e transições no arquivo de cada cena.
   - **Contrato:** design.md §18 e ux-design.md
   - **Done:** nenhum defeito listado em §18 permanece nas capturas finais.
 
-- [ ] 10.3 **Equilibrar jogo em `phaser/src/scenes/abyss.js`**
+- [x] 10.3 **Equilibrar jogo em `phaser/src/scenes/abyss.js`**
   - **Responsabilidade:** revisar ritmo, dicas, diálogos curtos e volume no arquivo de cada fase.
   - **Contrato:** design.md §18 e specs
   - **Done:** cada fase pode ser concluída sem dica por quem segue as instruções da tela.
 
-- [ ] 10.4 **Conferir memória e Canvas em `phaser/src/core/base-scene.js`**
+- [x] 10.4 **Conferir memória e Canvas em `phaser/src/core/base-scene.js`**
   - **Responsabilidade:** 10 idas ao mapa sem crescer ouvintes; jogo completo com `?canvas=1`.
   - **Contrato:** design.md §18
   - **Done:** contagem de ouvintes e objetos estável.
 
-- [ ] 10.5 **Commit + push do grupo 10** (orquestrador)
+- [x] 10.5 **Commit + push do grupo 10** (orquestrador)
   - **Comando:** `git add phaser && git commit -m "feat(phaser): integração e polimento" && git push -u origin feature/clone-phaser`
   - **Done:** testes do grupo re-executados com sucesso e `git log --oneline -1` mostra o commit.
 

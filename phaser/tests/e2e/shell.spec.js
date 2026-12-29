@@ -27,7 +27,7 @@ test('roteiro: quantidade e tamanho dos slides', () => {
 });
 
 test('primeira partida: JOGAR mostra a introdução e depois o mapa', async ({ page }, testInfo) => {
-  await open(page, { fast: false });
+  await open(page, { fast: false, rs: 2 });
   expect((await state(page)).view.playLabel).toBe('JOGAR');
   await shot(page, testInfo, 'menu');
   await tap(page, 'menu.play');
@@ -102,6 +102,36 @@ test('mapa: fase bloqueada avisa, fase aberta entra e CONTINUAR aparece', async 
   await page.evaluate(() => window.__game.setSave({ done: ['beach', 'abyss', 'river', 'stairs'], stars: { beach: 3, abyss: 2, river: 1, stairs: 3 }, lastLevel: 'stairs' }));
   await goto(page, 'WorldMap');
   await shot(page, testInfo, 'mapa-completo');
+  await expectClean(page);
+});
+
+test('mapa: Cirilo anda pela curva da trilha, mesmo mudando o destino no caminho', async ({ page }) => {
+  await open(page, { fast: false, save: { introSeen: true, done: ['beach', 'abyss', 'river'], lastLevel: 'beach' } });
+  await goto(page, 'WorldMap');
+  // Distância, quadro a quadro, até a trilha pontilhada (o Cirilo pisa 14 px acima dela).
+  const worst = () => page.evaluate(() => new Promise((done) => {
+    const scene = window.__game.game.scene.getScene('WorldMap');
+    const nodes = [[150, 330], [330, 200], [520, 300], [690, 170]];
+    const controls = [[[230, 320], [240, 210]], [[430, 190], [420, 300]], [[630, 300], [590, 180]]];
+    const trail = controls.flatMap(([c1, c2], i) => Array.from({ length: 201 }, (_, k) => {
+      const t = k / 200;
+      const u = 1 - t;
+      return [0, 1].map((a) => u ** 3 * nodes[i][a] + 3 * u * u * t * c1[a] + 3 * u * t * t * c2[a] + t ** 3 * nodes[i + 1][a]);
+    }));
+    let max = 0;
+    let steps = 0;
+    const tick = () => {
+      const { x, y } = scene.cirilo;
+      max = Math.max(max, Math.min(...trail.map(([a, b]) => Math.hypot(a - x, b - (y + 14)))));
+      if (++steps === 20) scene.select('beach'); // volta no meio do caminho
+      if (scene.walking || steps < 20) requestAnimationFrame(tick);
+      else done({ max, at: [Math.round(x), Math.round(y)] });
+    };
+    requestAnimationFrame(tick);
+  }));
+  const walk = await worst();
+  expect(walk.max).toBeLessThan(3);
+  expect(walk.at).toEqual([150, 316]);
   await expectClean(page);
 });
 
@@ -202,7 +232,7 @@ test('pausa: continuar, recomeçar, mapa e sobre os lenhadores', async ({ page }
 });
 
 test('vitória mostra o total de estrelas e leva ao mapa ou ao menu', async ({ page }, testInfo) => {
-  await open(page, { fast: false, save: { introSeen: true, done: ['beach', 'abyss', 'river', 'stairs'], stars: { beach: 3, abyss: 2, river: 3, stairs: 3 } } });
+  await open(page, { fast: false, rs: 2, save: { introSeen: true, done: ['beach', 'abyss', 'river', 'stairs'], stars: { beach: 3, abyss: 2, river: 3, stairs: 3 } } });
   await goto(page, 'Victory');
   expect((await state(page)).view).toEqual({ stars: 11 });
   await frames(page, 30);

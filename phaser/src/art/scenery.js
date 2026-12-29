@@ -396,7 +396,15 @@ function mesa(ctx, x, top, half, base, color, strata) {
   for (let k = 0; k < strata.length; k++) rect(ctx, x - half - 60, top + strata[k], half * 2 + 130, 3, rgb(k % 2 ? 0xffc9a0 : 0x4a2f78, 0.22));
   for (let dx = -half + 14; dx < half; dx += 26) rect(ctx, x + dx, top + 4, 2, 30 + ((dx * 7) % 23 + 23) % 23, rgb(0x2c2466, 0.16));
   rect(ctx, x - half - 4, top - 3, half * 2 + 8, 7, rgb(0xffc4a4, 0.5));
+  // Sol da esquerda: uma face clara dá volume à chapada.
+  poly(ctx, [[x - half - 60, base], [x - half - 2, top - 4], [x - half + 16, top - 4], [x - half - 6, base]]);
+  fill(ctx, rgb(0xffc4a4, 0.2));
   ctx.restore();
+  // Mata baixa no topo quebra a linha reta.
+  for (let dx = -half + 8, k = 0; dx < half - 4; dx += 11, k++) {
+    ellipse(ctx, x + dx, top + 1 + (k % 3), 7 + (k % 2) * 3, 4 + (k % 3));
+    fill(ctx, mix(color, 0x2f6f68, 0.55));
+  }
 }
 
 function mountains(ctx) {

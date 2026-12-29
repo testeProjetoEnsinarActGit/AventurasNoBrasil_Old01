@@ -49,7 +49,7 @@ export default class Abyss extends LevelScene {
     this.showStep();
     if (!this.skipIntro) {
       showDialog(this, [
-        { who: 'saci', text: 'Hehe! Peguei o seu chapéu! Quer de volta? Atravesse o meu abismo.' },
+        { who: 'saci', text: 'Hehe! Peguei a sua bússola! Quer de volta? Atravesse o meu abismo.' },
         { who: 'saci', text: 'Leia a conta lá embaixo. Só a pedra com a resposta certa aguenta você!' },
         { who: 'saci', text: 'Segure o pulo para ir longe. Toque bem de leve para um pulinho curto.' }
       ]);

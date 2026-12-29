@@ -456,7 +456,7 @@ dragTo(page, targetName, x, y); hold(page, key, ms); skipDialogs(page); expectCl
 |---|---|---|
 | `intro` | 5 | Cirilo Idelfonso Salvador, jovem curioso; a lenda da cidade do ouro na foz do Amazonas; a viagem de caravela; as criaturas da mata (silhuetas de `mula`, `boto`, `boitata`); a chegada à praia |
 | `afterBeach` | 2 | o Curupira agradece pelas mudas; Tainá, navegadora e cartógrafa, conhece o caminho e **propõe** uma parceria: troca de mapas por histórias do mar |
-| `afterAbyss` | 2 | o Saci ri e devolve o chapéu; Tainá mostra o rio e conta a lenda da vitória-régia |
+| `afterAbyss` | 2 | o Saci ri e devolve a bússola; Tainá mostra o rio e conta a lenda da vitória-régia |
 | `afterRiver` | 2 | a Iara e o Boto abrem passagem; a mula ilumina a trilha para o templo |
 | `ending` | 4 | o portão abre; a cidade guarda saberes, não só ouro; Cirilo decide aprender e não levar nada; Tainá desenha o novo mapa com todos os amigos |
 
@@ -610,6 +610,13 @@ export function solveStairs(board); // -> [{piece,r,x,y}] que completa o tabulei
 - Na onda paralela, o smoke exige `loadFailures` vazio: arquivo quebrado de outro grupo faz esse teste falhar.
 
 - **Posições de camada usadas por G3 (y do topo):** praia: `clouds` 22, `hills` 150, `sea-far` 290, `wave` 322 e 356, `palms` 150, `sand` 400. Abismo: `mountains` 196, `jungle` 236, `mist` 372. Vitória: `city` 180. `riverbank`, `temple`, `map-bg` e `deck` são telas fixas. `temple` precisa de `sky-night` atrás. O `gate` quadro 1 tem o vão transparente.
+
+### §20. Desvios aceitos na integração (G10)
+
+- Os botões de toque aparecem só com ponteiro `coarse` ou após o primeiro toque, não por `?test=1`.
+- O Saci esconde a bússola, não o chapéu.
+- `?rs=1` reduz a resolução de render. Os testes usam 1; o jogo usa 2.
+- `input.endTick()` impede que um pulo pedido expire sem passar por um tick. `isTouch()` e `onTouch(scene, fn)` informam o tipo de entrada.
 
 ## Risks / Trade-offs
 

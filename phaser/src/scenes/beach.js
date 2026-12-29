@@ -7,8 +7,9 @@ import { audio } from '../audio/audio.js';
 import { createInput } from '../core/input.js';
 import { createPlayer } from '../entities/player.js';
 import { waveOffset } from '../logic/motion.js';
+import { bakeSheet } from '../art/bake.js';
 import { createRng } from '../logic/rng.js';
-import { createTouchControls } from '../ui/touch.js';
+import { createTouchControls, isTouch, onTouch } from '../ui/touch.js';
 import { showDialog } from '../ui/dialog.js';
 import { burst, button, panel, text, toast } from '../ui/widgets.js';
 
@@ -28,7 +29,7 @@ const LOGS = [[980, 310], [1720, 320], [1860, 250], [2360, 310], [3060, 320]];
 // [x, y dos pés]
 const CRABS = [[560, 400], [980, 310], [1288, 304], [1600, 400], [1860, 250], [2360, 310], [2668, 304], [3200, 400]];
 const PALMS = [[640, 1], [1450, -1], [2200, 1], [2920, -1], [3420, 1], [3720, -1]];
-const BUSHES = [480, 900, 1520, 1980, 2480, 2900, 3330, 3660];
+const BUSHES = [530, 900, 1520, 1980, 2480, 2900, 3330, 3660];
 
 export default class Beach extends LevelScene {
   constructor() {
@@ -113,7 +114,34 @@ export default class Beach extends LevelScene {
     waveFront.sprite.tilePositionX = scroll * waveFront.factor + 107 + waveOffset(time + 1300, 5200, 18);
   }
 
+  /** Conchas, pedrinhas e estrelas soltas quebram a repetição do ladrilho de areia. */
+  createShore() {
+    bakeSheet(this, 'beach-shore', 20, 16, 3, (g, i) => {
+      if (i === 0) { // concha
+        g.fillStyle(0xfff6e8).lineStyle(1.5, C.sandDark);
+        g.slice(10, 12, 8, Math.PI, 0).fillPath();
+        for (const dx of [-5, 0, 5]) g.lineBetween(10, 12, 10 + dx, 6);
+      } else if (i === 1) { // pedrinhas
+        g.fillStyle(0xc99a62).fillEllipse(7, 10, 9, 6).fillEllipse(14, 11, 6, 4);
+        g.fillStyle(C.white, 0.35).fillEllipse(6, 9, 4, 2);
+      } else { // estrela-do-mar
+        const points = Array.from({ length: 10 }, (_, k) => {
+          const a = (k / 10) * Math.PI * 2 - Math.PI / 2;
+          const r = k % 2 ? 3 : 7.5;
+          return { x: 10 + Math.cos(a) * r, y: 8.5 + Math.sin(a) * r };
+        });
+        g.fillStyle(C.coral).fillPoints(points, true);
+      }
+    });
+    const rng = createRng(91); // decoração fixa: não mexe nos sorteios da partida
+    for (let x = 60; x < WORLD_W; x += rng.int(70, 190)) {
+      this.add.image(x, rng.int(GROUND_Y + 14, H - 10), 'beach-shore', rng.pick([0, 1, 1, 2]))
+        .setDepth(DEPTH.GROUND + 1).setScale(0.8 + rng.next() * 0.5).setAngle(rng.int(-25, 25));
+    }
+  }
+
   createScenery() {
+    this.createShore();
     const ship = this.add.image(SHIP_X, GROUND_Y + 12, 'ship').setOrigin(0.5, 1).setDepth(DEPTH.NEAR);
     this.tweens.add({ targets: ship, angle: { from: -1.2, to: 1.2 }, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     for (const [x, side] of PALMS) this.add.image(x, GROUND_Y + 6, 'palm').setOrigin(0.5, 1).setDepth(DEPTH.NEAR).setFlipX(side < 0);
@@ -237,12 +265,28 @@ export default class Beach extends LevelScene {
   }
 
   createGuides() {
-    const touch = this.sys.game.device.input.touch;
     this.signBubble = this.bubble(SIGN_X, GROUND_Y - 72, 'Caranguejos perdidos na areia!\nRecolha pelo menos 6 e leve ao Curupira.\nEle vai devolvê-los ao mangue.', 360);
-    this.jumpBubble = this.bubble(760, GROUND_Y - 100, touch ? 'Toque no botão de pulo\npara subir no caixote!' : 'Aperte ESPAÇO para pular.\nSegure para pular mais alto!');
+    this.jumpBubble = this.bubble(760, GROUND_Y - 100, this.jumpText());
     this.curupiraBubble = this.bubble(CURUPIRA_X, GROUND_Y - 90, ' ');
 
-    const hint = touch ? 'Toque nas setas para andar e no botão amarelo para pular.' : 'Ande com as setas ← → e pule com a barra de ESPAÇO.';
+    this.createControlsHint();
+    // Primeiro toque num aparelho com teclado e tela: as dicas passam a falar de botões.
+    onTouch(this, () => {
+      this.jumpBubble.destroy();
+      this.jumpBubble = this.bubble(760, GROUND_Y - 100, this.jumpText());
+      if (this.controlsHint) {
+        this.controlsHint.forEach((o) => o.destroy());
+        this.createControlsHint();
+      }
+    });
+  }
+
+  jumpText() {
+    return isTouch() ? 'Toque no botão amarelo\npara subir no caixote!' : 'Aperte ESPAÇO para pular.\nSegure para pular mais alto!';
+  }
+
+  createControlsHint() {
+    const hint = isTouch() ? 'Toque nas setas para andar e no botão amarelo para pular.' : 'Ande com as setas ← → e pule com a barra de ESPAÇO.';
     const label = text(this, W / 2, 122, hint, { size: 20 });
     const back = panel(this, W / 2 - label.width / 2 - 18, 104, label.width + 36, 36, { fill: C.skyLight, radius: 18 });
     this.children.bringToTop(label);
@@ -412,7 +456,7 @@ export default class Beach extends LevelScene {
     const missing = NEEDED - this.crabCount;
     this.curupiraBubble.setVisible(near);
     if (near) {
-      let message = missing > 0 ? `Faltam ${missing} caranguejos!` : 'Aperte E ou toque em Falar';
+      let message = missing > 0 ? `Faltam ${missing} caranguejos!` : isTouch() ? 'Toque em Falar' : 'Aperte E ou clique em Falar';
       if (missing === 1) message = 'Falta 1 caranguejo!';
       if (this.curupiraMessage !== message || !this.curupiraBubble.scene) {
         this.curupiraMessage = message;

@@ -1,6 +1,7 @@
 // História em slides com zoom ou pan (design.md §12).
 import BaseScene from '../core/base-scene.js';
-import { C, DEPTH, H, W } from '../constants.js';
+import { C, css, DEPTH, H, W } from '../constants.js';
+import { Phaser } from '../phaser.js';
 import { dur } from '../core/flags.js';
 import { store } from '../core/store.js';
 import { audio } from '../audio/audio.js';
@@ -61,6 +62,10 @@ export default class Story extends BaseScene {
     const py = y - H / 2;
     if (fill !== undefined) return this.add.rectangle(0, py, W, H - y + 60, fill).setOrigin(0.5, 0);
     const px = x - W / 2;
+    // Canvas ignora tint: o vulto vira uma textura própria, parada.
+    if (silhouette && this.game.renderer.type !== Phaser.WEBGL) {
+      return this.add.image(px, py, this.shadowTexture(tex)).setOrigin(0.5, 1).setScale(scale).setFlipX(flip);
+    }
     let obj;
     if (tile) obj = this.add.tileSprite(px, py, tile[0], tile[1], tex);
     else if (anim) obj = this.add.sprite(px, py, tex).play(anim);
@@ -68,6 +73,21 @@ export default class Story extends BaseScene {
     obj.setOrigin(0.5, 1).setScale(scale).setFlipX?.(flip);
     if (silhouette) obj.setTint(C.ink).setTintMode?.(1); // 1 = FILL
     return obj;
+  }
+
+  /** Primeiro quadro de `tex` pintado de uma cor só (em Canvas a textura tem escala 1). */
+  shadowTexture(tex) {
+    const key = `shadow-${tex}`;
+    if (this.textures.exists(key)) return key;
+    const f = this.textures.getFrame(tex, 0);
+    const shadow = this.textures.createCanvas(key, f.cutWidth, f.cutHeight);
+    const ctx = shadow.context;
+    ctx.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = css(C.ink);
+    ctx.fillRect(0, 0, f.cutWidth, f.cutHeight);
+    shadow.refresh();
+    return key;
   }
 
   drawDots() {

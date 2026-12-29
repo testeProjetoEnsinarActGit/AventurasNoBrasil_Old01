@@ -229,7 +229,7 @@ test('recomeçar a fase mantém o balão do Curupira escrito', async ({ page }) 
 });
 
 test('capturas da praia e do desafio', async ({ page }, testInfo) => {
-  await open(page, { fast: false });
+  await open(page, { fast: false, rs: 2 });
   await goto(page, 'Beach', {});
   await waitView(page, () => window.__game.state().targets['dialog.next']);
   await tap(page, 'dialog.next');
